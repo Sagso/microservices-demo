@@ -12,8 +12,8 @@ replicas:
     count: 1
 images:
   - name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend
-    newName: ghcr.io/sagso/microservices-demo/frontend 
-    digest: sha256:84599558d6cd1f73997992e62e4c0e5351a1da50dcfdca442d5a3a69f964f035 
+    newName: ghcr.io/sagso/microservices-demo/frontend
+    digest: sha256:f2e95172da451257988855436b03e7d8b1a389f7207941bd08497f7732fa77a0
 configMapGenerator:
   - name: frontend-config
     behavior: merge

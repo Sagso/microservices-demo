@@ -27,6 +27,7 @@ resources:
 - recommendationservice.yaml
 - shippingservice.yaml
 - redis-serviceaccount.yaml
+- frontend-metrics.yaml
 
 patches:
   - target:

@@ -75,6 +75,20 @@ jobs:
             echo "Kustomize validation successful: $ENV"
           done
 
+      - name: Validate monitoring manifests
+        run: |
+          kubectl kustomize kustomize/monitoring > /dev/null
+          echo "Kustomize monitoring validation successful"
+
+      - name: Validate Prometheus configuration
+        run: |
+          docker run --rm \
+            --entrypoint /bin/promtool \
+            -v "$PWD/kustomize/monitoring/prometheus.yml:/tmp/prometheus.yml:ro" \
+            prom/prometheus:v3.17.0 \
+            check config /tmp/prometheus.yml
+
+
   publish:
     name: Build and publish frontend
     runs-on: ubuntu-24.04
