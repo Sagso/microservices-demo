@@ -12,8 +12,8 @@ replicas:
     count: 1
 images:
   - name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend
-    newName: online-boutique/frontend
-    newTag: custom-v2
+    newName: ghcr.io/sagso/microservices-demo/frontend 
+    digest: sha256:84599558d6cd1f73997992e62e4c0e5351a1da50dcfdca442d5a3a69f964f035 
 configMapGenerator:
   - name: frontend-config
     behavior: merge
@@ -24,3 +24,4 @@ secretGenerator:
     type: Opaque
     envs:
       - redis-secret.env
+
