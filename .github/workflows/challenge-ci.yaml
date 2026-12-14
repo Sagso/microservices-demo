@@ -5,6 +5,11 @@ on:
   push:
     branches:
       - challenge/l2
+    paths:
+      - 'src/frontend/**'
+      - 'kustomize/**'
+      - '.github/workflows/challenge-ci.yaml'
+      - '.gitignore'
 
 permissions:
   contents: read
@@ -14,9 +19,36 @@ jobs:
     name: Application tests and manifest validation
     runs-on: ubuntu-24.04
 
+    outputs:
+      frontend_changed: ${{ steps.changes.outputs.frontend_changed }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Detect frontend changes
+        id: changes
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+
+          if ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            echo "frontend_changed=true" >> "$GITHUB_OUTPUT"
+            echo "Previous commit unavailable: build required"
+          elif git diff --quiet "$BEFORE" "$GITHUB_SHA" -- src/frontend/; then
+            echo "frontend_changed=false" >> "$GITHUB_OUTPUT"
+            echo "No frontend changes: build not required"
+          else
+            STATUS=$?
+            if [ "$STATUS" -ne 1 ]; then
+              exit "$STATUS"
+            fi
+            echo "frontend_changed=true" >> "$GITHUB_OUTPUT"
+            echo "Frontend changes detected: build required"
+          fi
 
       - name: Setup Go
         uses: actions/setup-go@v7
@@ -47,6 +79,7 @@ jobs:
     name: Build and publish frontend
     runs-on: ubuntu-24.04
     needs: verify
+    if: needs.verify.outputs.frontend_changed == 'true'
 
     permissions:
       contents: read
