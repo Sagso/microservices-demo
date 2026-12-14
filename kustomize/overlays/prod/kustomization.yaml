@@ -1,0 +1,26 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: prod
+
+resources:
+  - ../../base
+  - namespace.yaml
+  - ingress.yaml
+replicas:
+  - name: frontend
+    count: 2
+
+components:
+  - ../../components/without-loadgenerator
+
+configMapGenerator:
+  - name: frontend-config
+    behavior: merge
+    literals:
+      - FRONTEND_MESSAGE=Production Environment
+secretGenerator:
+  - name: redis-credentials
+    type: Opaque
+    envs:
+      - redis-secret.env

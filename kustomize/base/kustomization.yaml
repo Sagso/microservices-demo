@@ -26,3 +26,31 @@ resources:
 - productcatalogservice.yaml
 - recommendationservice.yaml
 - shippingservice.yaml
+- redis-serviceaccount.yaml
+
+patches:
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+    patch: |-
+      - op: add
+        path: /spec/template/spec/automountServiceAccountToken
+        value: false
+
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: redis-cart
+    patch: |-
+      - op: add
+        path: /spec/template/spec/serviceAccountName
+        value: redis-cart
+
+configMapGenerator:
+  - name: frontend-config
+    literals:
+      - PRODUCT_CATALOG_SERVICE_ADDR=productcatalogservice:3550
+      - CURRENCY_SERVICE_ADDR=currencyservice:7000
+      - FRONTEND_MESSAGE=Online Boutique

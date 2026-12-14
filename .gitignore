@@ -27,3 +27,5 @@ pkg/
 release/wi-kubernetes-manifests.yaml
 vendor/
 gha-creds-*.json
+# Local Redis credentials
+/kustomize/overlays/*/redis-secret.env

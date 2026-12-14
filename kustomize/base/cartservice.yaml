@@ -47,8 +47,13 @@ spec:
         ports:
         - containerPort: 7070
         env:
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: redis-credentials
+              key: REDIS_PASSWORD
         - name: REDIS_ADDR
-          value: "redis-cart:6379"
+          value: "redis-cart:6379,password=$(REDIS_PASSWORD)"
         resources:
           requests:
             cpu: 200m
@@ -62,7 +67,6 @@ spec:
             port: 7070
         livenessProbe:
           initialDelaySeconds: 15
-          periodSeconds: 10
           grpc:
             port: 7070
 ---
@@ -116,6 +120,16 @@ spec:
           privileged: false
           readOnlyRootFilesystem: true
         image: redis:alpine
+        args:
+        - redis-server
+        - --requirepass
+        - "$(REDIS_PASSWORD)"
+        env:
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: redis-credentials
+              key: REDIS_PASSWORD
         ports:
         - containerPort: 6379
         readinessProbe:
