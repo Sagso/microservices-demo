@@ -65,13 +65,7 @@ jobs:
           set -euo pipefail
 
           for ENV in dev prod; do
-            printf 'REDIS_PASSWORD=%s\n' "$(openssl rand -hex 32)" \
-              > "kustomize/overlays/$ENV/redis-secret.env"
-
             kubectl kustomize "kustomize/overlays/$ENV" > /dev/null
-
-            rm "kustomize/overlays/$ENV/redis-secret.env"
-
             echo "Kustomize validation successful: $ENV"
           done
 

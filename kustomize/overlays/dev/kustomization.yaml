@@ -19,9 +19,3 @@ configMapGenerator:
     behavior: merge
     literals:
       - FRONTEND_MESSAGE=Development Environment
-secretGenerator:
-  - name: redis-credentials
-    type: Opaque
-    envs:
-      - redis-secret.env
-

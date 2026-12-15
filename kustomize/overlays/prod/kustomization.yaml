@@ -19,12 +19,6 @@ configMapGenerator:
     behavior: merge
     literals:
       - FRONTEND_MESSAGE=Production Environment
-secretGenerator:
-  - name: redis-credentials
-    type: Opaque
-    envs:
-      - redis-secret.env
-
 images:
   - name: us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend
     newName: ghcr.io/sagso/microservices-demo/frontend
