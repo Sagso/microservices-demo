@@ -13,6 +13,7 @@ replicas:
 
 components:
   - ../../components/without-loadgenerator
+  - ../../components/non-public-frontend
 
 configMapGenerator:
   - name: frontend-config
