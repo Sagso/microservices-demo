@@ -19,3 +19,5 @@ configMapGenerator:
     behavior: merge
     literals:
       - FRONTEND_MESSAGE=Development Environment
+components:
+  - ../../components/non-public-frontend
