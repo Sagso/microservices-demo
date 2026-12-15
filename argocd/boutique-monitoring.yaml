@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: boutique-monitoring
+  namespace: argocd
+
+spec:
+  project: boutique
+
+  source:
+    repoURL: https://github.com/Sagso/microservices-demo.git
+    targetRevision: gitops/release
+    path: kustomize/monitoring
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+      allowEmpty: false
