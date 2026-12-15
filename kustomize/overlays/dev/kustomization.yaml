@@ -18,6 +18,6 @@ configMapGenerator:
   - name: frontend-config
     behavior: merge
     literals:
-      - FRONTEND_MESSAGE=Development Environment
+      - FRONTEND_MESSAGE=Development Environment - GitOps
 components:
   - ../../components/non-public-frontend
