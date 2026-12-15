@@ -74,6 +74,11 @@ jobs:
           kubectl kustomize kustomize/monitoring > /dev/null
           echo "Kustomize monitoring validation successful"
 
+      - name: Validate Argo CD bootstrap manifests
+        run: |
+          kubectl kustomize kustomize/argocd > /dev/null
+          echo "Kustomize Argo CD validation successful"
+
       - name: Validate Prometheus configuration
         run: |
           docker run --rm \

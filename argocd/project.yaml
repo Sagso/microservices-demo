@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: boutique
+  namespace: argocd
+
+spec:
+  description: Online Boutique GitOps Project
+
+  sourceRepos:
+    - https://github.com/Sagso/microservices-demo.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: dev
+
+    - server: https://kubernetes.default.svc
+      namespace: prod
+
+    - server: https://kubernetes.default.svc
+      namespace: monitoring
+
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
